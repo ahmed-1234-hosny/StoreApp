@@ -1,0 +1,41 @@
+<Page x:Class="StoreApp.UI.Views.Pages.LowStockPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource PageBgBrush}"
+      FlowDirection="RightToLeft">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="⚠️ تنبيهات المخزون" Style="{StaticResource PageTitle}"/>
+
+        <Border Grid.Row="1" Background="#FFF3CD" CornerRadius="8" Padding="16,12" Margin="0,0,0,16">
+            <TextBlock x:Name="TxtInfo" FontSize="14" Foreground="#856404" TextWrapping="Wrap"/>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" CornerRadius="10">
+            <Border.Effect><DropShadowEffect Opacity="0.06" BlurRadius="12" ShadowDepth="1"/></Border.Effect>
+            <DataGrid x:Name="GridLowStock">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="اسم المنتج"    Binding="{Binding Name}"         Width="*"/>
+                    <DataGridTextColumn Header="الفئة"         Binding="{Binding Category}"      Width="110"/>
+                    <DataGridTextColumn Header="الكمية الحالية" Binding="{Binding Quantity}"     Width="120"/>
+                    <DataGridTextColumn Header="حد التنبيه"    Binding="{Binding ReorderLevel}"  Width="110"/>
+                    <DataGridTextColumn Header="سعر البيع"     Binding="{Binding SellPrice, StringFormat={}{0:N2} ج}" Width="120"/>
+                </DataGrid.Columns>
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Quantity}" Value="0">
+                                <Setter Property="Background" Value="#FED7D7"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

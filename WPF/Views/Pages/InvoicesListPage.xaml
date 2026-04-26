@@ -1,0 +1,79 @@
+<Page x:Class="StoreApp.UI.Views.Pages.InvoicesListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:system="clr-namespace:System;assembly=mscorlib"
+      Background="{StaticResource PageBgBrush}"
+      FlowDirection="RightToLeft">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="📋 سجل الفواتير" Style="{StaticResource PageTitle}"/>
+
+        <!-- Filter Bar -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" Text="من:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <DatePicker x:Name="DpFrom" Grid.Column="1" SelectedDate="{x:Static system:DateTime.Today}"/>
+
+            <TextBlock Grid.Column="3" Text="إلى:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <DatePicker x:Name="DpTo" Grid.Column="4" SelectedDate="{x:Static system:DateTime.Today}"/>
+
+            <Button Grid.Column="6" Content="🔍 بحث"
+                    Style="{StaticResource PrimaryBtn}" Height="36"
+                    Click="BtnSearch_Click"/>
+        </Grid>
+
+        <!-- Tabs: مبيعات / مشتريات -->
+        <TabControl Grid.Row="2" Background="White">
+            <TabItem Header="🧾 فواتير البيع">
+                <DataGrid x:Name="GridSales"
+                          MouseDoubleClick="GridSales_DoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="رقم الفاتورة" Binding="{Binding InvoiceNumber}" Width="130"/>
+                        <DataGridTextColumn Header="التاريخ"      Binding="{Binding Date, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="160"/>
+                        <DataGridTextColumn Header="العميل"       Binding="{Binding CustomerName}" Width="*"/>
+                        <DataGridTextColumn Header="المجموع"      Binding="{Binding Subtotal, StringFormat={}{0:N2} ج}" Width="110"/>
+                        <DataGridTextColumn Header="الخصم"        Binding="{Binding DiscountAmount, StringFormat={}{0:N2} ج}" Width="90"/>
+                        <DataGridTextColumn Header="الإجمالي"     Binding="{Binding Total, StringFormat={}{0:N2} ج}" Width="110"/>
+                        <DataGridTextColumn Header="المستخدم"     Binding="{Binding User.Username}" Width="100"/>
+                        <DataGridTemplateColumn Header="" Width="90">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="🖨️ طباعة"
+                                            Style="{StaticResource PrimaryBtn}"
+                                            Padding="6,3" FontSize="11"
+                                            Tag="{Binding}"
+                                            Click="BtnPrintSales_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="🛒 فواتير الشراء">
+                <DataGrid x:Name="GridPurchases">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="رقم الفاتورة" Binding="{Binding InvoiceNumber}" Width="130"/>
+                        <DataGridTextColumn Header="التاريخ"      Binding="{Binding Date, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="160"/>
+                        <DataGridTextColumn Header="المورد"       Binding="{Binding SupplierName}" Width="*"/>
+                        <DataGridTextColumn Header="إجمالي التكلفة" Binding="{Binding TotalCost, StringFormat={}{0:N2} ج}" Width="130"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>

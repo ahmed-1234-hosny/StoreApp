@@ -1,0 +1,106 @@
+<Page x:Class="StoreApp.UI.Views.Pages.DailyReportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:system="clr-namespace:System;assembly=mscorlib"
+      Background="{StaticResource PageBgBrush}"
+      FlowDirection="RightToLeft">
+    <ScrollViewer Padding="28">
+        <StackPanel>
+            <TextBlock Text="📈 تقرير اليوم" Style="{StaticResource PageTitle}"/>
+
+            <!-- Date Picker + Search -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <TextBlock Text="تاريخ التقرير:" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="14"/>
+                <DatePicker x:Name="DpReport" SelectedDate="{x:Static system:DateTime.Today}"
+                            Width="180" Height="36"/>
+                <Button Content="📊 عرض التقرير" Style="{StaticResource PrimaryBtn}"
+                        Margin="12,0,0,0" Height="36" Click="BtnLoad_Click"/>
+                <Button Content="🖨️ طباعة / PDF" Style="{StaticResource AccentBtn}"
+                        Margin="12,0,0,0" Height="36" Click="BtnPrintReport_Click"
+                        x:Name="BtnPrint" IsEnabled="False"/>
+            </StackPanel>
+
+            <!-- Summary Cards -->
+            <UniformGrid Rows="1" Columns="4" Margin="0,0,0,20">
+                <Border Margin="0,0,12,0" Background="White" CornerRadius="10" Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Opacity="0.06" BlurRadius="12" ShadowDepth="1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="عدد فواتير البيع" FontSize="12" Foreground="#718096"/>
+                        <TextBlock x:Name="TxtSalesCount" Text="0" FontSize="26" FontWeight="Bold"
+                                   Foreground="{StaticResource AccentBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Margin="0,0,12,0" Background="White" CornerRadius="10" Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Opacity="0.06" BlurRadius="12" ShadowDepth="1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="إجمالي المبيعات" FontSize="12" Foreground="#718096"/>
+                        <TextBlock x:Name="TxtSalesTotal" Text="0 ج" FontSize="26" FontWeight="Bold"
+                                   Foreground="{StaticResource SuccessBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Margin="0,0,12,0" Background="White" CornerRadius="10" Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Opacity="0.06" BlurRadius="12" ShadowDepth="1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="إجمالي المشتريات" FontSize="12" Foreground="#718096"/>
+                        <TextBlock x:Name="TxtPurchasesTotal" Text="0 ج" FontSize="26" FontWeight="Bold"
+                                   Foreground="{StaticResource DangerBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" CornerRadius="10" Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Opacity="0.06" BlurRadius="12" ShadowDepth="1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="صافي الربح" FontSize="12" Foreground="#718096"/>
+                        <TextBlock x:Name="TxtNetProfit" Text="0 ج" FontSize="26" FontWeight="Bold"
+                                   Foreground="{StaticResource AccentBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Sales Invoices -->
+            <Border Background="White" CornerRadius="10" Padding="20" Margin="0,0,0,16">
+                <Border.Effect>
+                    <DropShadowEffect Opacity="0.06" BlurRadius="12" ShadowDepth="1"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="🧾 فواتير البيع" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,12"/>
+                    <DataGrid x:Name="GridSales" MaxHeight="220">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="رقم الفاتورة" Binding="{Binding InvoiceNumber}" Width="130"/>
+                            <DataGridTextColumn Header="العميل"       Binding="{Binding CustomerName}"  Width="*"/>
+                            <DataGridTextColumn Header="المجموع"      Binding="{Binding Subtotal, StringFormat={}{0:N2} ج}" Width="110"/>
+                            <DataGridTextColumn Header="الخصم"        Binding="{Binding DiscountAmount, StringFormat={}{0:N2} ج}" Width="90"/>
+                            <DataGridTextColumn Header="الإجمالي"     Binding="{Binding Total, StringFormat={}{0:N2} ج}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Purchase Invoices -->
+            <Border Background="White" CornerRadius="10" Padding="20">
+                <Border.Effect>
+                    <DropShadowEffect Opacity="0.06" BlurRadius="12" ShadowDepth="1"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="🛒 فواتير الشراء" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,12"/>
+                    <DataGrid x:Name="GridPurchases" MaxHeight="220">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="رقم الفاتورة"   Binding="{Binding InvoiceNumber}" Width="130"/>
+                            <DataGridTextColumn Header="المورد"          Binding="{Binding SupplierName}"  Width="*"/>
+                            <DataGridTextColumn Header="إجمالي التكلفة"  Binding="{Binding TotalCost, StringFormat={}{0:N2} ج}" Width="130"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

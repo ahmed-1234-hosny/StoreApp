@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core", "Core\Core.csproj", "{FD52ECD9-8A55-4AB7-B705-62D6EEF891D5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Data", "Data\Data.csproj", "{183D6EE3-E902-491E-9F1C-27A7B9031EDB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPF", "WPF\WPF.csproj", "{3E03325A-1F25-4419-AAAD-71757031636B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FD52ECD9-8A55-4AB7-B705-62D6EEF891D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD52ECD9-8A55-4AB7-B705-62D6EEF891D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD52ECD9-8A55-4AB7-B705-62D6EEF891D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD52ECD9-8A55-4AB7-B705-62D6EEF891D5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{183D6EE3-E902-491E-9F1C-27A7B9031EDB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{183D6EE3-E902-491E-9F1C-27A7B9031EDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{183D6EE3-E902-491E-9F1C-27A7B9031EDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{183D6EE3-E902-491E-9F1C-27A7B9031EDB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E03325A-1F25-4419-AAAD-71757031636B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E03325A-1F25-4419-AAAD-71757031636B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E03325A-1F25-4419-AAAD-71757031636B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E03325A-1F25-4419-AAAD-71757031636B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
